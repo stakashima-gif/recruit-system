@@ -1,0 +1,20 @@
+# Render.com 用の自動設定ファイル（Blueprint）── 本番運用版（データ永続・チーム共有）
+# チーム全員で同じデータを共有します。永続ディスク(/var/data)に保存するため、
+# 再起動・再デプロイしてもデータは消えません。
+# ※ starter プランは有料（月約$7）です。支払い情報の登録はご本人で行ってください。
+# 　まず無料で試す場合は、plan を free に変え、下の disk と envVars を削除してください
+# 　（その場合データは再起動で消えます＝お試し用）。
+services:
+  - type: web
+    name: keiei-system
+    runtime: python
+    plan: starter
+    buildCommand: ""
+    startCommand: python server.py
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
